@@ -1,0 +1,46 @@
+{
+  "_comment": "Map for the Pico 4x4 pad box (see pico/firmware-outline.md, docs/pico-padbox.md). 16 pads on notes 36-51, 4 CCs on 71-74. The parent program auto-connects the first ALSA MIDI in port and dispatches through maps/pico4x4.json.",
+  "notes": {
+    "36": {"action": "deck_cue_jump", "arg": "a", "arg2": 1, "label": "deck A cue 1"},
+    "37": {"action": "deck_cue_jump", "arg": "a", "arg2": 2, "label": "deck A cue 2"},
+    "38": {"action": "deck_cue_jump", "arg": "a", "arg2": 3, "label": "deck A cue 3"},
+    "39": {"action": "deck_cue_jump", "arg": "a", "arg2": 4, "label": "deck A cue 4"},
+    "40": {"action": "deck_cue_jump", "arg": "a", "arg2": 5, "label": "deck A cue 5"},
+    "41": {"action": "deck_cue_jump", "arg": "a", "arg2": 6, "label": "deck A cue 6"},
+    "42": {"action": "deck_cue_jump", "arg": "a", "arg2": 7, "label": "deck A cue 7"},
+    "43": {"action": "deck_cue_jump", "arg": "a", "arg2": 8, "label": "deck A cue 8"},
+    "44": {"action": "sample_play", "arg": 1, "label": "sample 1"},
+    "45": {"action": "sample_play", "arg": 2, "label": "sample 2"},
+    "46": {"action": "sample_play", "arg": 3, "label": "sample 3"},
+    "47": {"action": "sample_play", "arg": 4, "label": "sample 4"},
+    "48": {"action": "sample_play", "arg": 5, "label": "sample 5"},
+    "49": {"action": "sample_play", "arg": 6, "label": "sample 6"},
+    "50": {"action": "sample_play", "arg": 7, "label": "sample 7"},
+    "51": {"action": "sample_play", "arg": 8, "label": "sample 8"}
+  },
+  "cc": {
+    "71": {"action": "deck_filter", "arg": "b", "scale": [-1, 1], "label": "deck B filter"},
+    "72": {"action": "deck_echo", "arg": "b", "scale": [0, 1], "label": "deck B echo"},
+    "73": {"action": "xfade", "scale": [0, 1], "label": "crossfader"},
+    "74": {"action": "deck_filter", "arg": "a", "scale": [-1, 1], "label": "deck A master filter"},
+    "75": {"action": "deck_vol", "arg": "a", "scale": [0, 1], "label": "deck A volume (TUSS4470 hand distance)"}
+  },
+  "led": {
+    "36": {"on_action": "deck_cue_jump", "watch": "deck.a.cue1"},
+    "37": {"on_action": "deck_cue_jump", "watch": "deck.a.cue2"},
+    "38": {"on_action": "deck_cue_jump", "watch": "deck.a.cue3"},
+    "39": {"on_action": "deck_cue_jump", "watch": "deck.a.cue4"},
+    "40": {"on_action": "deck_cue_jump", "watch": "deck.a.cue5"},
+    "41": {"on_action": "deck_cue_jump", "watch": "deck.a.cue6"},
+    "42": {"on_action": "deck_cue_jump", "watch": "deck.a.cue7"},
+    "43": {"on_action": "deck_cue_jump", "watch": "deck.a.cue8"},
+    "44": {"on_action": "sample_play", "watch": "sample.1.playing"},
+    "45": {"on_action": "sample_play", "watch": "sample.2.playing"},
+    "46": {"on_action": "sample_play", "watch": "sample.3.playing"},
+    "47": {"on_action": "sample_play", "watch": "sample.4.playing"},
+    "48": {"on_action": "sample_play", "watch": "sample.5.playing"},
+    "49": {"on_action": "sample_play", "watch": "sample.6.playing"},
+    "50": {"on_action": "sample_play", "watch": "sample.7.playing"},
+    "51": {"on_action": "sample_play", "watch": "sample.8.playing"}
+  }
+}
